@@ -51,7 +51,6 @@
       color: var(--muted);
     }
 
-    /* Controlli Modalità e Filtri */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -97,11 +96,8 @@
       color: var(--secondary);
     }
 
-    .btn-action:hover {
-      background: #f0ede6;
-    }
+    .btn-action:hover { background: #f0ede6; }
 
-    /* Barra Stato */
     .status-bar {
       display: flex;
       justify-content: space-between;
@@ -123,7 +119,6 @@
       font-size: 0.85rem;
     }
 
-    /* Card Principale */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -169,7 +164,7 @@
     .mantice-apri { background: var(--apri); }
 
     .visual-area {
-      margin-top: 28px;
+      margin-top: 32px;
       width: 100%;
       display: flex;
       flex-direction: column;
@@ -181,6 +176,9 @@
     svg.staff-svg {
       max-width: 100%;
       height: auto;
+      background: #fffdf9;
+      border-radius: 8px;
+      border: 1px solid #ece6d8;
     }
 
     .prompt-text {
@@ -188,20 +186,19 @@
       font-weight: 600;
       color: var(--secondary);
       text-align: center;
-      margin: 6px 0;
+      margin: 12px 0 4px;
     }
 
-    /* Diagramma Organetto */
     .organetto-diagram {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 24px;
+      align-items: flex-start;
+      gap: 28px;
       flex-wrap: wrap;
       background: #faf8f4;
       border: 1px solid #e5dfd1;
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 16px 20px;
       width: 100%;
     }
 
@@ -216,13 +213,13 @@
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .canto-rows {
       display: flex;
-      gap: 10px;
-      align-items: center;
+      gap: 12px;
+      align-items: flex-start;
     }
 
     .key-col {
@@ -233,10 +230,10 @@
     }
 
     .col-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .key-btn {
@@ -268,19 +265,19 @@
     }
 
     .bass-btn {
-      width: 44px;
-      height: 36px;
+      width: 54px;
+      height: 40px;
       border-radius: 10px;
       border: 2px solid #777;
       background: #fff;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: #333;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .bass-btn.highlighted {
@@ -291,7 +288,6 @@
       box-shadow: 0 0 10px rgba(44, 76, 91, 0.6);
     }
 
-    /* Area Risposta Flashcard */
     .answer-box {
       margin-top: 16px;
       width: 100%;
@@ -319,7 +315,7 @@
     }
 
     .reveal-btn {
-      margin-top: 18px;
+      margin-top: 16px;
       background: var(--primary);
       color: #fff;
       padding: 12px 26px;
@@ -329,13 +325,12 @@
 
     .reveal-btn:hover { background: var(--primary-dark); }
 
-    /* Area Quiz */
     .quiz-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       width: 100%;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     @media (max-width: 520px) {
@@ -370,7 +365,6 @@
       color: var(--error);
     }
 
-    /* Navigazione */
     .nav-bar {
       display: flex;
       justify-content: space-between;
@@ -394,23 +388,22 @@
     .legend {
       margin-top: 24px;
       max-width: 680px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--muted);
       background: #ede8dc;
-      padding: 12px 16px;
+      padding: 14px 18px;
       border-radius: 10px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Organetto 8 Bassi & Lettura Musicale</h1>
-    <div class="subtitle">Tonalità Sol / Do • 21 Tasti Canto (2 File) + 8 Bassi • Chiave di Violino e Basso</div>
+    <h1>Organetto 8 Bassi &amp; Lettura Musicale</h1>
+    <div class="subtitle">Tonalità Sol / Do • 21 Tasti Canto (2 File) + 8 Bassi • Chiave di Violino</div>
   </header>
 
-  <!-- Modalità Principale -->
   <div class="controls-bar">
     <div class="btn-group" id="modeGroup">
       <button class="active" data-mode="flashcard">Flashcard</button>
@@ -423,24 +416,441 @@
     </div>
   </div>
 
-  <!-- Filtri Mazzo -->
   <div class="controls-bar">
     <div class="btn-group" id="filterGroup">
       <button class="active" data-filter="all">Tutte</button>
       <button data-filter="canto-staff">Canto: Pentagramma → Tasto</button>
       <button data-filter="canto-key">Canto: Tasto → Nota</button>
-      <button data-filter="bassi">8 Bassi & Accordi</button>
+      <button data-filter="bassi">8 Bassi &amp; Accordi</button>
     </div>
   </div>
 
   <div class="status-bar">
-    <span id="counterText">Carta 1 di 50</span>
+    <span id="counterText">Carta 1 di 76</span>
     <span class="score-badge" id="scoreBadge" style="display:none;">Punteggio Quiz: 0 / 0</span>
   </div>
 
-  <!-- Scheda -->
   <div class="card">
     <div class="card-tag" id="cardTag">Canto • Pentagramma</div>
     <div class="mantice-badge mantice-chiudi" id="manticeBadge">CHIUDI (Spingi)</div>
 
-    <div class="visual-area" id="visualArea">
+    <div class="visual-area" id="visualArea"></div>
+
+    <div class="prompt-text" id="promptText">Quale tasto e fila corrispondono a questa nota?</div>
+
+    <button class="reveal-btn" id="btnReveal">Mostra Risposta</button>
+
+    <div class="quiz-options" id="quizOptions" style="display:none;"></div>
+
+    <div class="answer-box" id="answerBox">
+      <div class="answer-main" id="answerMain">Sol4 — Tasto 2 (1ª Fila Sol)</div>
+      <div class="answer-sub" id="answerSub">Mantice in chiusura</div>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn" id="btnPrev">← Precedente</button>
+    <button class="nav-btn" id="btnNext">Successiva →</button>
+  </div>
+
+  <div class="legend">
+    <strong>Schema Organetto 8 Bassi (Sol/Do):</strong><br/>
+    • <strong>Canto:</strong> 1ª Fila esterna (Sol, tasti 1–11) • 2ª Fila interna (Do, tasti 1'–10').<br/>
+    • <strong>8 Bassi (disposizione standard italiana):</strong> Colonna interna = <strong>Sol</strong> (alto) e <strong>Do</strong> (basso); Colonna esterna = <strong>Re</strong> (alto) e <strong>Fa / La</strong> (basso). I pulsanti superiori sono i <em>Bassi</em>, quelli inferiori gli <em>Accordi</em>.
+  </div>
+
+  <script>
+    const CANTO_DATA = [
+      // 1ª FILA: SOL (Tasti 1 - 8)
+      { id: 'c1_c', fila: 1, tasto: '1', dir: 'CHIUDI', nota: 'Re4',  step: 1,  freq: 293.66 },
+      { id: 'c1_a', fila: 1, tasto: '1', dir: 'APRI',   nota: 'Fa#4', step: 3,  acc: '#', freq: 369.99 },
+      { id: 'c2_c', fila: 1, tasto: '2', dir: 'CHIUDI', nota: 'Sol4', step: 4,  freq: 392.00 },
+      { id: 'c2_a', fila: 1, tasto: '2', dir: 'APRI',   nota: 'La4',  step: 5,  freq: 440.00 },
+      { id: 'c3_c', fila: 1, tasto: '3', dir: 'CHIUDI', nota: 'Si4',  step: 6,  freq: 493.88 },
+      { id: 'c3_a', fila: 1, tasto: '3', dir: 'APRI',   nota: 'Do5',  step: 7,  freq: 523.25 },
+      { id: 'c4_c', fila: 1, tasto: '4', dir: 'CHIUDI', nota: 'Re5',  step: 8,  freq: 587.33 },
+      { id: 'c4_a', fila: 1, tasto: '4', dir: 'APRI',   nota: 'Mi5',  step: 9,  freq: 659.25 },
+      { id: 'c5_c', fila: 1, tasto: '5', dir: 'CHIUDI', nota: 'Sol5', step: 11, freq: 783.99 },
+      { id: 'c5_a', fila: 1, tasto: '5', dir: 'APRI',   nota: 'Fa#5', step: 10, acc: '#', freq: 739.99 },
+      { id: 'c6_c', fila: 1, tasto: '6', dir: 'CHIUDI', nota: 'Si5',  step: 13, freq: 987.77 },
+      { id: 'c6_a', fila: 1, tasto: '6', dir: 'APRI',   nota: 'La5',  step: 12, freq: 880.00 },
+      { id: 'c7_c', fila: 1, tasto: '7', dir: 'CHIUDI', nota: 'Re6',  step: 15, freq: 1174.66 },
+      { id: 'c7_a', fila: 1, tasto: '7', dir: 'APRI',   nota: 'Do6',  step: 14, freq: 1046.50 },
+      { id: 'c8_c', fila: 1, tasto: '8', dir: 'CHIUDI', nota: 'Sol6', step: 18, freq: 1567.98 },
+      { id: 'c8_a', fila: 1, tasto: '8', dir: 'APRI',   nota: 'Mi6',  step: 16, freq: 1318.51 },
+
+      // 2ª FILA: DO (Tasti 1' - 7')
+      { id: 'c1p_c', fila: 2, tasto: "1'", dir: 'CHIUDI', nota: 'Do4',  step: 0,  freq: 261.63 },
+      { id: 'c1p_a', fila: 2, tasto: "1'", dir: 'APRI',   nota: 'Re4',  step: 1,  freq: 293.66 },
+      { id: 'c2p_c', fila: 2, tasto: "2'", dir: 'CHIUDI', nota: 'Mi4',  step: 2,  freq: 329.63 },
+      { id: 'c2p_a', fila: 2, tasto: "2'", dir: 'APRI',   nota: 'Fa4',  step: 3,  freq: 349.23 },
+      { id: 'c3p_c', fila: 2, tasto: "3'", dir: 'CHIUDI', nota: 'Sol4', step: 4,  freq: 392.00 },
+      { id: 'c3p_a', fila: 2, tasto: "3'", dir: 'APRI',   nota: 'La4',  step: 5,  freq: 440.00 },
+      { id: 'c4p_c', fila: 2, tasto: "4'", dir: 'CHIUDI', nota: 'Do5',  step: 7,  freq: 523.25 },
+      { id: 'c4p_a', fila: 2, tasto: "4'", dir: 'APRI',   nota: 'Si4',  step: 6,  freq: 493.88 },
+      { id: 'c5p_c', fila: 2, tasto: "5'", dir: 'CHIUDI', nota: 'Mi5',  step: 9,  freq: 659.25 },
+      { id: 'c5p_a', fila: 2, tasto: "5'", dir: 'APRI',   nota: 'Re5',  step: 8,  freq: 587.33 },
+      { id: 'c6p_c', fila: 2, tasto: "6'", dir: 'CHIUDI', nota: 'Sol5', step: 11, freq: 783.99 },
+      { id: 'c6p_a', fila: 2, tasto: "6'", dir: 'APRI',   nota: 'Fa5',  step: 10, freq: 698.46 },
+      { id: 'c7p_c', fila: 2, tasto: "7'", dir: 'CHIUDI', nota: 'Do6',  step: 14, freq: 1046.50 },
+      { id: 'c7p_a', fila: 2, tasto: "7'", dir: 'APRI',   nota: 'La5',  step: 12, freq: 880.00 }
+    ];
+
+    const BASSI_DATA = [
+      // Colonna Interna (Sol / Do)
+      { id: 'b_sol_b_c', btn: 'B1', dir: 'CHIUDI', nota: 'Basso Sol',            freqs: [98.00],               desc: 'Pulsante Basso Sol (fila interna, alto) — Chiudendo' },
+      { id: 'b_sol_b_a', btn: 'B1', dir: 'APRI',   nota: 'Basso Re',             freqs: [146.83],              desc: 'Pulsante Basso Sol (fila interna, alto) — Aprendo diventa Re' },
+      { id: 'b_sol_a_c', btn: 'A1', dir: 'CHIUDI', nota: 'Accordo Sol Maggiore', freqs: [196.00, 246.94, 293.66], desc: 'Accordo Sol Maggiore (Sol-Si-Re) — Chiudendo' },
+      { id: 'b_sol_a_a', btn: 'A1', dir: 'APRI',   nota: 'Accordo Re Maggiore',  freqs: [146.83, 185.00, 220.00], desc: 'Accordo Re Maggiore (Re-Fa#-La) — Aprendo' },
+
+      { id: 'b_do_b_c',  btn: 'B2', dir: 'CHIUDI', nota: 'Basso Do',             freqs: [130.81],              desc: 'Pulsante Basso Do (fila interna, basso) — Chiudendo' },
+      { id: 'b_do_b_a',  btn: 'B2', dir: 'APRI',   nota: 'Basso Sol',            freqs: [98.00],               desc: 'Pulsante Basso Do (fila interna, basso) — Aprendo diventa Sol' },
+      { id: 'b_do_a_c',  btn: 'A2', dir: 'CHIUDI', nota: 'Accordo Do Maggiore',  freqs: [130.81, 164.81, 196.00], desc: 'Accordo Do Maggiore (Do-Mi-Sol) — Chiudendo' },
+      { id: 'b_do_a_a',  btn: 'A2', dir: 'APRI',   nota: 'Accordo Sol Maggiore', freqs: [196.00, 246.94, 293.66], desc: 'Accordo Sol Maggiore (Sol-Si-Re) — Aprendo' },
+
+      // Colonna Esterna (Re / Fa-La)
+      { id: 'b_re_b_c',  btn: 'B3', dir: 'CHIUDI', nota: 'Basso Re',             freqs: [146.83],              desc: 'Pulsante Basso Re (fila esterna, alto) — Chiudendo' },
+      { id: 'b_re_b_a',  btn: 'B3', dir: 'APRI',   nota: 'Basso La',             freqs: [110.00],              desc: 'Pulsante Basso Re (fila esterna, alto) — Aprendo diventa La' },
+      { id: 'b_re_a_c',  btn: 'A3', dir: 'CHIUDI', nota: 'Accordo Re Maggiore',  freqs: [146.83, 185.00, 220.00], desc: 'Accordo Re Maggiore (Re-Fa#-La) — Chiudendo' },
+      { id: 'b_re_a_a',  btn: 'A3', dir: 'APRI',   nota: 'Accordo La Minore',    freqs: [110.00, 130.81, 164.81], desc: 'Accordo La Minore (La-Do-Mi) — Aprendo' },
+
+      { id: 'b_fa_b_c',  btn: 'B4', dir: 'CHIUDI', nota: 'Basso Fa',             freqs: [87.31],               desc: 'Pulsante Basso Fa (fila esterna, basso) — Chiudendo' },
+      { id: 'b_fa_b_a',  btn: 'B4', dir: 'APRI',   nota: 'Basso Fa (o La)',      freqs: [87.31],               desc: 'Pulsante Basso Fa (fila esterna, basso) — Aprendo' },
+      { id: 'b_fa_a_c',  btn: 'A4', dir: 'CHIUDI', nota: 'Accordo Fa Maggiore',  freqs: [174.61, 220.00, 261.63], desc: 'Accordo Fa Maggiore (Fa-La-Do) — Chiudendo' },
+      { id: 'b_fa_a_a',  btn: 'A4', dir: 'APRI',   nota: 'Accordo Fa Maggiore',  freqs: [174.61, 220.00, 261.63], desc: 'Accordo Fa Maggiore (Fa-La-Do) — Aprendo' }
+    ];
+
+    function buildDeck() {
+      const deck = [];
+
+      CANTO_DATA.forEach(item => {
+        deck.push({
+          type: 'canto-staff',
+          tag: 'Canto • Pentagramma → Tasto',
+          dir: item.dir,
+          data: item,
+          prompt: 'Quale tasto e fila corrispondono a questa nota?',
+          answerMain: `Tasto ${item.tasto} (${item.fila === 1 ? '1ª Fila Sol' : '2ª Fila Do'})`,
+          answerSub: `Nota: ${item.nota} • Mantice: ${item.dir}`,
+          quizValue: `Tasto ${item.tasto} (${item.fila === 1 ? '1ª Fila' : '2ª Fila'})`,
+          freqs: [item.freq]
+        });
+      });
+
+      CANTO_DATA.forEach(item => {
+        deck.push({
+          type: 'canto-key',
+          tag: 'Canto • Tasto → Nota',
+          dir: item.dir,
+          data: item,
+          prompt: `Che nota suona il Tasto ${item.tasto} (${item.fila === 1 ? '1ª Fila Sol' : '2ª Fila Do'})?`,
+          answerMain: `${item.nota}`,
+          answerSub: `Tasto ${item.tasto} (${item.fila === 1 ? '1ª Fila Sol' : '2ª Fila Do'}) • ${item.dir}`,
+          quizValue: `${item.nota}`,
+          freqs: [item.freq]
+        });
+      });
+
+      BASSI_DATA.forEach(item => {
+        deck.push({
+          type: 'bassi',
+          tag: '8 Bassi • Mano Sinistra',
+          dir: item.dir,
+          data: item,
+          prompt: `Che basso o accordo produce questo pulsante in ${item.dir}?`,
+          answerMain: item.nota,
+          answerSub: item.desc,
+          quizValue: item.nota,
+          freqs: item.freqs
+        });
+      });
+
+      return deck;
+    }
+
+    const FULL_DECK = buildDeck();
+    let filteredDeck = [...FULL_DECK];
+    let currentIndex = 0;
+    let currentMode = 'flashcard';
+    let currentFilter = 'all';
+    let quizScore = 0;
+    let quizAnswered = 0;
+    let questionSolved = false;
+
+    function renderStaffSVG(step, acc = '') {
+      const baseLineY = 105;
+      const stepPx = 6;
+      const noteY = baseLineY - (step - 2) * stepPx;
+
+      let staffLines = '';
+      for (let i = 0; i < 5; i++) {
+        const y = baseLineY - i * 12;
+        staffLines += `<line x1="30" y1="${y}" x2="230" y2="${y}" stroke="#444" stroke-width="1.4"/>`;
+      }
+
+      let ledgerLines = '';
+      if (step <= 0) {
+        for (let s = 0; s >= step; s -= 2) {
+          const ly = baseLineY - (s - 2) * stepPx;
+          ledgerLines += `<line x1="122" y1="${ly}" x2="158" y2="${ly}" stroke="#222" stroke-width="1.8"/>`;
+        }
+      }
+      if (step >= 12) {
+        for (let s = 12; s <= step; s += 2) {
+          const ly = baseLineY - (s - 2) * stepPx;
+          ledgerLines += `<line x1="122" y1="${ly}" x2="158" y2="${ly}" stroke="#222" stroke-width="1.8"/>`;
+        }
+      }
+
+      const stemUp = step < 6;
+      const stemX = stemUp ? 147 : 133;
+      const stemY2 = stemUp ? noteY - 32 : noteY + 32;
+      const accText = acc ? `<text x="112" y="${noteY + 6}" font-size="22" font-weight="bold" fill="#8b3a2b">${acc}</text>` : '';
+
+      return `<svg class="staff-svg" width="260" height="145" viewBox="0 0 260 145">
+        ${staffLines}
+        <text x="38" y="102" font-size="56" font-family="serif" fill="#222">𝄞</text>
+        ${ledgerLines}
+        ${accText}
+        <ellipse cx="140" cy="${noteY}" rx="8" ry="5.5" transform="rotate(-15 140 ${noteY})" fill="#222"/>
+        <line x1="${stemX}" y1="${noteY}" x2="${stemX}" y2="${stemY2}" stroke="#222" stroke-width="1.8"/>
+      </svg>`;
+    }
+
+    function renderOrganettoDiagram(highlightFila = null, highlightTasto = null, highlightBassBtn = null) {
+      let col1Html = '<div class="col-label">1ª (Sol)</div>';
+      for (let i = 1; i <= 11; i++) {
+        const t = String(i);
+        const active = (highlightFila === 1 && highlightTasto === t) ? 'highlighted' : '';
+        col1Html += `<div class="key-btn ${active}">${t}</div>`;
+      }
+
+      let col2Html = '<div class="col-label">2ª (Do)</div>';
+      for (let i = 1; i <= 10; i++) {
+        const t = `${i}'`;
+        const active = (highlightFila === 2 && highlightTasto === t) ? 'highlighted' : '';
+        col2Html += `<div class="key-btn ${active}">${t}</div>`;
+      }
+
+      const bassButtons = [
+        { id: 'B3', top: 'Re', sub: 'Basso' }, { id: 'B1', top: 'Sol', sub: 'Basso' },
+        { id: 'A3', top: 're', sub: 'Acc.' },  { id: 'A1', top: 'sol', sub: 'Acc.' },
+        { id: 'B4', top: 'Fa', sub: 'Basso' }, { id: 'B2', top: 'Do',  sub: 'Basso' },
+        { id: 'A4', top: 'fa', sub: 'Acc.' },  { id: 'A2', top: 'do',  sub: 'Acc.' }
+      ];
+
+      let bassHtml = '';
+      bassButtons.forEach(b => {
+        const active = (highlightBassBtn === b.id) ? 'highlighted' : '';
+        bassHtml += `
+          <div class="bass-btn ${active}">
+            <span>${b.top}</span>
+            <span style="font-size:0.58rem; opacity:0.8;">${b.sub}</span>
+          </div>`;
+      });
+
+      return `
+        <div class="organetto-diagram">
+          <div class="keyboard-section">
+            <div class="keyboard-title">8 Bassi (Mano Sx)</div>
+            <div class="bass-grid">${bassHtml}</div>
+          </div>
+          <div class="keyboard-section">
+            <div class="keyboard-title">Canto 21 Tasti (Mano Dx)</div>
+            <div class="canto-rows">
+              <div class="key-col">${col2Html}</div>
+              <div class="key-col">${col1Html}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let audioCtx = null;
+    function playCardAudio(freqs) {
+      if (!freqs || freqs.length === 0) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      freqs.forEach(f => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, now);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14 / freqs.length, now + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.9);
+      });
+    }
+
+    function updateUI() {
+      const card = filteredDeck[currentIndex];
+      if (!card) return;
+
+      questionSolved = false;
+      document.getElementById('counterText').textContent = `Carta ${currentIndex + 1} di ${filteredDeck.length}`;
+      document.getElementById('cardTag').textContent = card.tag;
+
+      const mBadge = document.getElementById('manticeBadge');
+      if (card.dir === 'CHIUDI') {
+        mBadge.textContent = 'CHIUDI (Spingi)';
+        mBadge.className = 'mantice-badge mantice-chiudi';
+      } else {
+        mBadge.textContent = 'APRI (Tira)';
+        mBadge.className = 'mantice-badge mantice-apri';
+      }
+
+      const visualArea = document.getElementById('visualArea');
+      if (card.type === 'canto-staff') {
+        visualArea.innerHTML = renderStaffSVG(card.data.step, card.data.acc || '');
+      } else if (card.type === 'canto-key') {
+        visualArea.innerHTML = renderOrganettoDiagram(card.data.fila, card.data.tasto, null);
+      } else if (card.type === 'bassi') {
+        visualArea.innerHTML = renderOrganettoDiagram(null, null, card.data.btn);
+      }
+
+      document.getElementById('promptText').textContent = card.prompt;
+
+      const answerBox = document.getElementById('answerBox');
+      const btnReveal = document.getElementById('btnReveal');
+      const quizOptions = document.getElementById('quizOptions');
+
+      answerBox.classList.remove('visible');
+      document.getElementById('answerMain').textContent = card.answerMain;
+      document.getElementById('answerSub').textContent = card.answerSub;
+
+      if (currentMode === 'flashcard') {
+        btnReveal.style.display = 'inline-block';
+        quizOptions.style.display = 'none';
+        document.getElementById('scoreBadge').style.display = 'none';
+      } else {
+        btnReveal.style.display = 'none';
+        quizOptions.style.display = 'grid';
+        document.getElementById('scoreBadge').style.display = 'inline-block';
+        renderQuizOptions(card);
+      }
+    }
+
+    function renderQuizOptions(card) {
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = '';
+
+      const sameTypeCards = FULL_DECK.filter(c => c.type === card.type && c.quizValue !== card.quizValue);
+      const uniqueDistractors = [...new Set(sameTypeCards.map(c => c.quizValue))];
+      uniqueDistractors.sort(() => Math.random() - 0.5);
+
+      const choices = [card.quizValue, ...uniqueDistractors.slice(0, 3)];
+      choices.sort(() => Math.random() - 0.5);
+
+      choices.forEach(choiceText => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = choiceText;
+        btn.onclick = () => {
+          if (questionSolved) return;
+          questionSolved = true;
+          quizAnswered++;
+
+          const allBtns = container.querySelectorAll('.quiz-opt');
+          allBtns.forEach(b => b.disabled = true);
+
+          if (choiceText === card.quizValue) {
+            btn.classList.add('correct');
+            quizScore++;
+            playCardAudio(card.freqs);
+          } else {
+            btn.classList.add('wrong');
+            allBtns.forEach(b => {
+              if (b.textContent === card.quizValue) b.classList.add('correct');
+            });
+          }
+
+          document.getElementById('scoreBadge').textContent = `Punteggio Quiz: ${quizScore} / ${quizAnswered}`;
+          document.getElementById('answerBox').classList.add('visible');
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    document.getElementById('btnReveal').addEventListener('click', () => {
+      const card = filteredDeck[currentIndex];
+      document.getElementById('answerBox').classList.add('visible');
+
+      if (card.type === 'canto-staff') {
+        const visualArea = document.getElementById('visualArea');
+        visualArea.innerHTML = renderStaffSVG(card.data.step, card.data.acc || '') +
+                               renderOrganettoDiagram(card.data.fila, card.data.tasto, null);
+      }
+      playCardAudio(card.freqs);
+    });
+
+    document.getElementById('btnPlayAudio').addEventListener('click', () => {
+      const card = filteredDeck[currentIndex];
+      if (card) playCardAudio(card.freqs);
+    });
+
+    document.getElementById('btnShuffle').addEventListener('click', () => {
+      filteredDeck.sort(() => Math.random() - 0.5);
+      currentIndex = 0;
+      updateUI();
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + filteredDeck.length) % filteredDeck.length;
+      updateUI();
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % filteredDeck.length;
+      updateUI();
+    });
+
+    document.querySelectorAll('#modeGroup button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeGroup button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        quizScore = 0;
+        quizAnswered = 0;
+        document.getElementById('scoreBadge').textContent = `Punteggio Quiz: 0 / 0`;
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll('#filterGroup button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterGroup button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+
+        if (currentFilter === 'all') {
+          filteredDeck = [...FULL_DECK];
+        } else {
+          filteredDeck = FULL_DECK.filter(c => c.type === currentFilter);
+        }
+        currentIndex = 0;
+        updateUI();
+      });
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
